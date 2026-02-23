@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+/* Rainbow colors */
+@keyframes rainbow {
+  0% { color: red; }
+  20% { color: orange; }
+  40% { color: yellow; }
+  60% { color: green; }
+  80% { color: blue; }
+  100% { color: purple; }
+}
+
+/* Wave jump */
+@keyframes wave {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.wave span {
+  display: inline-block;
+  animation: rainbow 2s infinite, wave 0.6s infinite;
+  font-weight: bold;
+  margin-right: 2px; /* keeps letters spaced */
+}
+
+/* Animation delays */
+.wave span:nth-child(1) { animation-delay: 0s; }
+.wave span:nth-child(2) { animation-delay: 0.1s; }
+.wave span:nth-child(3) { animation-delay: 0.2s; }
+.wave span:nth-child(4) { animation-delay: 0.3s; }
+.wave span:nth-child(5) { animation-delay: 0.4s; }
+.wave span:nth-child(6) { animation-delay: 0.5s; }
+.wave span:nth-child(7) { animation-delay: 0.6s; }
+.wave span:nth-child(8) { animation-delay: 0.7s; }
+.wave span:nth-child(9) { animation-delay: 0.8s; }
+.wave span:nth-child(10) { animation-delay: 0.9s; }
+.wave span:nth-child(11) { animation-delay: 1s; }
+.wave span:nth-child(12) { animation-delay: 1.1s; }
+.wave span:nth-child(13) { animation-delay: 1.2s; }
+.wave span:nth-child(14) { animation-delay: 1.3s; }
+.wave span:nth-child(15) { animation-delay: 1.4s; }
+
+</style>
+</head>
+
+<body>
+
+<h3>Excersise 5 | Functions and Event Handling</h3>
+
+<input id="num1" type="text" placeholder="First number">
+<input id="num2" type="text" placeholder="Second number">
+
+<p id="result">Result will appear here</p>
+<p id="message">Start typing...</p>
+
+<script>
+
+// Function that adds numbers
+function addNumbers(a, b) {
+    var answer = a + b;
+    document.getElementById("result").innerHTML = "Result: " + answer;
+}
+
+// Make wave text with spacing
+function makeWaveText(text) {
+    var newText = "";
+    for (var i = 0; i < text.length; i++) {
+        var letter = text[i];
+
+        // Keep spaces visible
+        if (letter === " ") {
+            letter = "&nbsp;";
+        }
+
+        newText += "<span>" + letter + "</span>";
+    }
+    return newText;
+}
+
+// Handle typing
+function handleInput() {
+    var x = document.getElementById("num1").value;
+    var y = document.getElementById("num2").value;
+    var msg = document.getElementById("message");
+
+    // Stop animation if either box is empty
+    if (x === "" || y === "") {
+
+        msg.className = "";
+
+        // Let animation finish smoothly
+        setTimeout(function() {
+            msg.innerHTML = "Start typing...";
+        }, 600);
+
+        document.getElementById("result").innerHTML = "Result will appear here";
+        return;
+    }
+
+    addNumbers(Number(x), Number(y));
+    msg.innerHTML = makeWaveText("WOW NUMBERS!!!!");
+    msg.className = "wave";
+}
+
+// Listen to both inputs
+document.getElementById("num1").addEventListener("input", handleInput);
+document.getElementById("num2").addEventListener("input", handleInput);
+
+</script>
+
+</body>
+</html>
